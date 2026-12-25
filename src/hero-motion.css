@@ -1,0 +1,80 @@
+/* hero-motion.css — animasi Hero ala SVGator. Import SETELAH App.css supaya menang prioritas. */
+
+@keyframes hm-rise {
+  from { opacity: 0; translate: 0 55%; rotate: 6deg; }
+  to   { opacity: 1; translate: 0 0;   rotate: 0deg; }
+}
+@keyframes hm-draw  { to { stroke-dashoffset: 0; } }
+@keyframes hm-line  { from { scale: 0 1; } to { scale: 1 1; } }
+@keyframes hm-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+@keyframes hm-blink { 50% { opacity: 0; } }
+
+/* Judul: "Alfian" muncul per huruf, "Ramdhan." muncul sebagai satu kata */
+.hm-letter {
+  display: inline-block;
+  opacity: 0;
+  animation: hm-rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation-delay: calc(var(--i) * 60ms + 150ms);
+}
+.hm-last {
+  display: inline-block;
+  position: relative;
+  opacity: 0;
+  animation: hm-rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards 0.55s;
+}
+
+/* Garis bawah "Ramdhan." yang ke-draw sendiri */
+.hm-underline {
+  position: absolute;
+  left: 0;
+  bottom: -0.05em;
+  width: 100%;
+  height: 0.18em;
+  overflow: visible;
+  pointer-events: none;
+}
+.hm-underline path {
+  fill: none;
+  stroke: #8b7cf6;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: hm-draw 0.9s ease forwards 1.2s;
+}
+
+/* Garis di samping "IT & Software Development" */
+.hero-role .role-line {
+  transform-origin: left center;
+  animation: hm-line 0.7s ease both 0.9s;
+}
+
+/* Badge melayang, ritme beda-beda */
+.tech-badge { animation: hm-float 5s ease-in-out infinite; }
+.react-badge { animation-duration: 5.5s; }
+.web-badge { animation-duration: 6.5s; animation-delay: -2s; }
+
+/* Kartu kode: efek ngetik */
+.hm-caret {
+  display: inline-block;
+  width: 0.55ch;
+  height: 1em;
+  margin-left: 1px;
+  vertical-align: text-bottom;
+  background: #a99cff;
+  animation: hm-blink 1s steps(1) infinite;
+}
+.hm-ghost { visibility: hidden; }
+
+/* Tombol magnetik */
+.hero-buttons .button {
+  translate: var(--mx, 0px) var(--my, 0px);
+  transition: translate 0.25s ease-out, background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-letter, .hm-last { animation: none; opacity: 1; }
+  .hm-underline path { animation: none; stroke-dashoffset: 0; }
+  .hero-role .role-line, .tech-badge { animation: none; }
+  .hero-buttons .button { translate: none; }
+}
